@@ -1,5 +1,31 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useSpring, useTransform, useMotionValue, animate } from "framer-motion";
+import { useEffect, useRef } from "react";
+
+function AnimatedNumber({ value }: { value: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const prev = useRef(value);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const controls = animate(prev.current, value, {
+      duration: 1,
+      ease: "easeOut",
+      onUpdate: (v) => {
+        node.textContent = v.toFixed(1);
+      },
+    });
+    prev.current = value;
+    return () => controls.stop();
+  }, [value]);
+
+  return (
+    <span ref={ref} className="font-display-lg text-display-lg text-on-surface leading-none tracking-tighter">
+      {value.toFixed(1)}
+    </span>
+  );
+}
 
 export function AnimatedDial({ value }: { value: number }) {
   const radius = 45;
@@ -11,9 +37,8 @@ export function AnimatedDial({ value }: { value: number }) {
       <svg className="w-full h-full absolute -rotate-90" viewBox="0 0 100 100">
         <circle className="text-surface-container-highest" cx="50" cy="50" fill="none" r={radius} stroke="currentColor" strokeWidth="2"></circle>
         <motion.circle 
-          initial={{ strokeDashoffset: circumference }}
           animate={{ strokeDashoffset }}
-          transition={{ duration: 2, ease: "easeOut" }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
           className="text-primary-container drop-shadow-[0_0_15px_rgba(255,184,0,0.5)]" 
           cx="50" cy="50" fill="none" r={radius} 
           stroke="currentColor" 
@@ -22,14 +47,7 @@ export function AnimatedDial({ value }: { value: number }) {
         </motion.circle>
       </svg>
       <div className="flex flex-col items-center">
-        <motion.span 
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-          className="font-display-lg text-display-lg text-on-surface leading-none tracking-tighter"
-        >
-          {value}
-        </motion.span>
+        <AnimatedNumber value={value} />
         <span className="font-data-label text-data-label text-on-surface-variant mt-sm">/ 100</span>
       </div>
     </div>

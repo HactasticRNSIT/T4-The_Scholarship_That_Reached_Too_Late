@@ -17,8 +17,8 @@ export function TopNavBar() {
         </nav>
       </div>
       <div className="flex items-center gap-sm">
-        <button className="font-data-label text-data-label text-on-surface-variant hover:text-on-surface transition-colors px-md py-sm">Login</button>
-        <button className="font-data-label text-data-label bg-primary-container text-on-primary-container px-lg py-sm rounded-DEFAULT glowing-primary hover:bg-primary transition-colors">Sign Up</button>
+        <Link href="/login" className="font-data-label text-data-label text-on-surface-variant hover:text-on-surface transition-colors px-md py-sm rounded-lg hover:bg-white/5">Login</Link>
+        <Link href="/signup" className="font-data-label text-data-label bg-primary-container text-on-primary-container px-lg py-sm rounded-DEFAULT glowing-primary hover:bg-primary transition-colors">Sign Up</Link>
       </div>
     </header>
   );

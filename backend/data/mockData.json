@@ -1,0 +1,117 @@
+{
+  "nodes": [
+    {
+      "id": "submission",
+      "label": "Submission",
+      "icon": "upload_file",
+      "description": "Initial application intake and document collection.",
+      "position": { "x": 80, "y": 160 }
+    },
+    {
+      "id": "validation",
+      "label": "Validation",
+      "icon": "rule",
+      "description": "Automated eligibility checks and document verification.",
+      "position": { "x": 300, "y": 140 }
+    },
+    {
+      "id": "financial",
+      "label": "Financial Review",
+      "icon": "account_balance",
+      "description": "Income assessment and financial need calculation.",
+      "position": { "x": 520, "y": 160 }
+    },
+    {
+      "id": "disbursement",
+      "label": "Disbursement",
+      "icon": "payments",
+      "description": "Fund release and payment processing to institutions.",
+      "position": { "x": 740, "y": 160 }
+    }
+  ],
+  "edges": [
+    { "id": "e-sub-val", "source": "submission", "target": "validation" },
+    { "id": "e-val-fin", "source": "validation", "target": "financial" },
+    { "id": "e-fin-dis", "source": "financial", "target": "disbursement" }
+  ],
+  "insights_pool": [
+    {
+      "id": "ins-001",
+      "severity": "high",
+      "icon": "warning",
+      "title": "Manual Verification Overload",
+      "message": "Manual verification overload detected at the Validation node. 38% of applications require human review due to inconsistent document formats — recommend auto-retry queue.",
+      "affected_node": "validation",
+      "action": "Scale Workers"
+    },
+    {
+      "id": "ins-002",
+      "severity": "high",
+      "icon": "schedule",
+      "title": "Fee Deadline Pressure",
+      "message": "Time Fairness risk increasing near institutional fee deadlines. 1,240 students in AP-South cluster face disbursement delays exceeding 72hrs before deadline.",
+      "affected_node": "disbursement",
+      "action": "Prioritize Queue"
+    },
+    {
+      "id": "ins-003",
+      "severity": "medium",
+      "icon": "hub",
+      "title": "Regional Processing Congestion",
+      "message": "Regional processing congestion identified in EU-Central routing cluster. Average latency up 28ms above baseline. Automatic traffic rebalancing in progress.",
+      "affected_node": "financial",
+      "action": "Rebalance Traffic"
+    },
+    {
+      "id": "ins-004",
+      "severity": "medium",
+      "icon": "database",
+      "title": "Database Index Degradation",
+      "message": "Financial review table index fragmentation at 67%. Query times have increased by 340ms. Scheduled maintenance window recommended within 4hrs.",
+      "affected_node": "financial",
+      "action": "Schedule Maintenance"
+    },
+    {
+      "id": "ins-005",
+      "severity": "low",
+      "icon": "info",
+      "title": "Submission Surge Detected",
+      "message": "Submission rate 34% above weekly average. Pre-deadline application surge detected. Validation queue will reach capacity in approximately 2.4hrs at current rate.",
+      "affected_node": "submission",
+      "action": "Monitor Queue"
+    },
+    {
+      "id": "ins-006",
+      "severity": "high",
+      "icon": "error",
+      "title": "Disbursement Gateway Errors",
+      "message": "Payment gateway returning 3.2% error rate on disbursement attempts. 47 transactions failed in last 15 minutes. Failover gateway activation recommended.",
+      "affected_node": "disbursement",
+      "action": "Activate Failover"
+    },
+    {
+      "id": "ins-007",
+      "severity": "low",
+      "icon": "speed",
+      "title": "Fairness Score Improving",
+      "message": "Time Fairness Index improved by 3.2 points following load balancer deployment. NA-East cluster now processing at parity with global average.",
+      "affected_node": null,
+      "action": "View Report"
+    },
+    {
+      "id": "ins-008",
+      "severity": "medium",
+      "icon": "groups",
+      "title": "Demographic Parity Drift",
+      "message": "Demographic parity drift detected: rural applicant clusters showing 18% longer processing times vs urban cohorts. Bias mitigation protocol triggered.",
+      "affected_node": "validation",
+      "action": "Audit Pipeline"
+    }
+  ],
+  "fairness_regions": [
+    { "id": "na-east",     "label": "NA-East",    "status": "optimal",  "lat_offset": "33%", "lng_offset": "25%" },
+    { "id": "eu-central",  "label": "EU-Central", "status": "degraded", "lat_offset": "50%", "lng_offset": "67%" },
+    { "id": "ap-south",    "label": "AP-South",   "status": "warning",  "lat_offset": "55%", "lng_offset": "75%" },
+    { "id": "sa-east",     "label": "SA-East",    "status": "optimal",  "lat_offset": "65%", "lng_offset": "35%" }
+  ]
+}
